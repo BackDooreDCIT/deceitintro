@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deceit</title>
+<meta name="description" content="A short introduction.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="fonts/mononoki-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#top">
+      <img src="deceit.png" alt="deceit" width="1634" height="588">
+      <span class="nav-brand-text">deceit</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#social">social</a></li>
+    </ul>
+  </header>
+
+  <main>
+
+    <section class="hero" id="top">
+
+      <div class="wordmark reveal">
+        <img src="deceit.png" alt="deceit" width="1634" height="588">
+      </div>
+      <h1 class="wordmark-text reveal">deceit</h1>
+
+      <ul class="links reveal">
+        <li><a href="#about">about</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#social">social</a></li>
+      </ul>
+
+      <span class="nav-sentinel" id="nav-sentinel" aria-hidden="true"></span>
+    </section>
+
+    <section class="section" id="about">
+      <h2>About</h2>
+      <p>Placeholder paragraph. A line or two about who you are and what this
+      page is for &mdash; keep it short, the whitespace is doing the work.</p>
+      <p>Second paragraph, optional. Drop it if one is enough.</p>
+    </section>
+
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+      <p>Placeholder. List what you've built, with links.</p>
+    </section>
+
+    <section class="section" id="social">
+      <h2>Social</h2>
+      <p>Placeholder. Where people can find you.</p>
+    </section>
+
+  </main>
+
+  <footer>&copy; 2026</footer>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      var sentinel = document.getElementById('nav-sentinel');
+      if (!nav || !sentinel || !('IntersectionObserver' in window)) return;
+
+      new IntersectionObserver(function (entries) {
+        nav.classList.toggle('is-visible', !entries[0].isIntersecting);
+      }).observe(sentinel);
+    })();
+  </script>
+
+</body>
+</html>
