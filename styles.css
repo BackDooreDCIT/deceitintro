@@ -191,7 +191,7 @@ body {
 
 .explorer {
   display: grid;
-  grid-template-columns: minmax(11rem, 14rem) 1fr;
+  grid-template-columns: minmax(12.5rem, 15rem) 1fr;
   gap: clamp(1.5rem, 5vw, 3.5rem);
   max-width: 56rem;
   margin: 0 auto;
@@ -210,6 +210,11 @@ body {
   align-items: flex-start;
   font-size: .9rem;
   line-height: 1.9;
+
+  /* Reserve enough height that normal expanding doesn't reflow the page.
+     15rem covers 7 rows (hobbies/ open, gaming/ closed). Never reserve more
+     than the viewport can show, or short windows clip the sticky column. */
+  min-height: min(15rem, calc(100svh - var(--nav-h) - 8rem));
 }
 
 .tree-item.tree-root { margin-bottom: .15rem; }
@@ -228,7 +233,17 @@ body {
   cursor: pointer;
 }
 
+/* .tree-item sets display:block, which beats the UA [hidden] rule */
+.tree-item[hidden] { display: none; }
+
 .tree-item .glyph { color: var(--muted); }
+
+/* empty on files, so names stay aligned with folder rows */
+.tree-item .marker {
+  display: inline-block;
+  width: 1.6ch;
+  color: var(--muted);
+}
 
 .tree-item .name {
   padding: 0 .35em;
@@ -298,6 +313,7 @@ body {
   color: var(--muted);
 }
 
+
 @keyframes fade {
   from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: none; }
@@ -339,6 +355,7 @@ footer {
     position: static;
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--muted);
+    min-height: 0;   /* stacked layout: reserved space would just be a gap */
   }
 
   .tree-hint { display: none; }
