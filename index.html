@@ -19,7 +19,7 @@
     </a>
     <ul class="nav-links">
       <li><a href="#about">about</a></li>
-      <li><a href="#projects">projects</a></li>
+      <li><a href="#hobbies">hobbies</a></li>
       <li><a href="#social">social</a></li>
     </ul>
   </header>
@@ -35,28 +35,98 @@
 
       <ul class="links reveal">
         <li><a href="#about">about</a></li>
-        <li><a href="#projects">projects</a></li>
+        <li><a href="#hobbies">hobbies</a></li>
         <li><a href="#social">social</a></li>
       </ul>
 
       <span class="nav-sentinel" id="nav-sentinel" aria-hidden="true"></span>
     </section>
 
-    <section class="section" id="about">
-      <h2>About</h2>
-      <p>Placeholder paragraph. A line or two about who you are and what this
-      page is for &mdash; keep it short, the whitespace is doing the work.</p>
-      <p>Second paragraph, optional. Drop it if one is enough.</p>
-    </section>
+    <section class="explorer" id="explorer">
 
-    <section class="section" id="projects">
-      <h2>Projects</h2>
-      <p>Placeholder. List what you've built, with links.</p>
-    </section>
+      <div class="tree" role="tablist" aria-orientation="vertical" aria-label="Sections">
+        <button type="button" class="tree-item tree-root" role="tab" data-key="root"
+                id="tab-root" aria-controls="root" aria-selected="true">
+          <span class="name">deceit/</span>
+        </button>
 
-    <section class="section" id="social">
-      <h2>Social</h2>
-      <p>Placeholder. Where people can find you.</p>
+        <button type="button" class="tree-item" role="tab" data-key="about"
+                id="tab-about" aria-controls="about" aria-selected="false" tabindex="-1">
+          <span class="glyph" aria-hidden="true">├── </span><span class="name">about</span>
+        </button>
+
+        <button type="button" class="tree-item" role="tab" data-key="hobbies"
+                id="tab-hobbies" aria-controls="hobbies" aria-selected="false" tabindex="-1">
+          <span class="glyph" aria-hidden="true">├── </span><span class="name">hobbies/</span>
+        </button>
+
+        <button type="button" class="tree-item" role="tab" data-key="hobby-one"
+                id="tab-hobby-one" aria-controls="hobby-one" aria-selected="false" tabindex="-1">
+          <span class="glyph" aria-hidden="true">│&nbsp;&nbsp; ├── </span><span class="name">hobby-one</span>
+        </button>
+
+        <button type="button" class="tree-item" role="tab" data-key="hobby-two"
+                id="tab-hobby-two" aria-controls="hobby-two" aria-selected="false" tabindex="-1">
+          <span class="glyph" aria-hidden="true">│&nbsp;&nbsp; └── </span><span class="name">hobby-two</span>
+        </button>
+
+        <button type="button" class="tree-item" role="tab" data-key="social"
+                id="tab-social" aria-controls="social" aria-selected="false" tabindex="-1">
+          <span class="glyph" aria-hidden="true">└── </span><span class="name">social</span>
+        </button>
+
+        <p class="tree-hint" aria-hidden="true">↑↓ / j k to move</p>
+      </div>
+
+      <div class="pane">
+
+        <article class="pane-doc" id="root" role="tabpanel" aria-labelledby="tab-root" tabindex="0">
+          <h2>deceit/</h2>
+          <p>heya, i'm deceit, also known as DCIT, BackDoore, or pappop55142</p>
+          <ul class="dir">
+            <li><a href="#about">about</a> &mdash; who i am.</li>
+            <li><a href="#hobbies">hobbies/</a> &mdash; things i do for fun.</li>
+            <li><a href="#social">social</a> &mdash; where to find me.</li>
+          </ul>
+        </article>
+
+        <article class="pane-doc" id="about" role="tabpanel" aria-labelledby="tab-about" tabindex="0">
+          <h2>about</h2>
+          <p>Placeholder paragraph. A line or two about who you are and what this
+          page is for &mdash; keep it short, the whitespace is doing the work.</p>
+          <p>Second paragraph, optional. Drop it if one is enough.</p>
+        </article>
+
+        <article class="pane-doc" id="hobbies" role="tabpanel" aria-labelledby="tab-hobbies" tabindex="0">
+          <h2>hobbies/</h2>
+          <p>Placeholder index. Pick something from the tree, or list things here.</p>
+          <ul class="dir">
+            <li><a href="#hobby-one">hobby-one</a> &mdash; one line about it.</li>
+            <li><a href="#hobby-two">hobby-two</a> &mdash; one line about it.</li>
+          </ul>
+        </article>
+
+        <article class="pane-doc" id="hobby-one" role="tabpanel" aria-labelledby="tab-hobby-one" tabindex="0">
+          <h2>hobby-one</h2>
+          <p>Placeholder. What it is and why you got into it.</p>
+        </article>
+
+        <article class="pane-doc" id="hobby-two" role="tabpanel" aria-labelledby="tab-hobby-two" tabindex="0">
+          <h2>hobby-two</h2>
+          <p>Placeholder. What it is and why you got into it.</p>
+        </article>
+
+        <article class="pane-doc" id="social" role="tabpanel" aria-labelledby="tab-social" tabindex="0">
+          <h2>social</h2>
+          <ul class="dir">
+            <li><a href="#">github</a></li>
+            <li><a href="#">x</a></li>
+            <li><a href="#">discord</a></li>
+            <li><a href="mailto:you@example.com">email</a></li>
+          </ul>
+        </article>
+
+      </div>
     </section>
 
   </main>
@@ -67,11 +137,63 @@
     (function () {
       var nav = document.getElementById('nav');
       var sentinel = document.getElementById('nav-sentinel');
-      if (!nav || !sentinel || !('IntersectionObserver' in window)) return;
+      if (nav && sentinel && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          nav.classList.toggle('is-visible', !entries[0].isIntersecting);
+        }).observe(sentinel);
+      }
 
-      new IntersectionObserver(function (entries) {
-        nav.classList.toggle('is-visible', !entries[0].isIntersecting);
-      }).observe(sentinel);
+      var explorer = document.getElementById('explorer');
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tree-item'));
+      if (!explorer || !tabs.length) return;
+
+      var byKey = {};
+      tabs.forEach(function (tab) {
+        var panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if (panel) byKey[tab.dataset.key] = { tab: tab, panel: panel };
+      });
+
+      function activate(key, moveFocus) {
+        if (!byKey[key]) return;
+        Object.keys(byKey).forEach(function (k) {
+          var on = (k === key);
+          byKey[k].tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          byKey[k].tab.tabIndex = on ? 0 : -1;
+          byKey[k].panel.hidden = !on;
+        });
+        if (moveFocus) byKey[key].tab.focus();
+      }
+
+      function open(key, moveFocus) {
+        activate(key, moveFocus);
+        history.replaceState(null, '', '#' + key);
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () { open(tab.dataset.key); });
+
+        tab.addEventListener('keydown', function (e) {
+          var i = tabs.indexOf(tab), next = null;
+          if (e.key === 'ArrowDown' || e.key === 'j')      next = tabs[i + 1];
+          else if (e.key === 'ArrowUp' || e.key === 'k')   next = tabs[i - 1];
+          else if (e.key === 'Home')                       next = tabs[0];
+          else if (e.key === 'End')                        next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); open(next.dataset.key, true); }
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!link) return;
+        var key = link.getAttribute('href').slice(1);
+        if (!byKey[key]) return;
+        e.preventDefault();
+        open(key);
+        explorer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      var initial = location.hash.slice(1);
+      activate(byKey[initial] ? initial : tabs[0].dataset.key);
     })();
   </script>
 
