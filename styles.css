@@ -469,7 +469,7 @@ footer {
 
 .player-frame--youtube    { aspect-ratio: 16 / 9; height: auto; }
 .player-frame--soundcloud { height: 120px; }
-.player-frame--bandcamp   { height: 42px; }
+.player-frame--bandcamp   { height: 120px; }
 
 /* --- autoplay setting --- */
 

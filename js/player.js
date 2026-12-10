@@ -11,6 +11,9 @@
  *   { platform: 'soundcloud', url:   'https://soundcloud.com/user/track' }
  *   { platform: 'bandcamp',   album: 'ALBUM_ID', track: 'TRACK_ID' }   // track optional
  *
+ * Add `by: 'Someone'` to a track to credit it to a different artist than the
+ * album's -- useful for guests and various-artists releases. It always shows.
+ *
  * Nothing third-party loads until a track is actually clicked.
  *
  * "autoplay next" advances within the list a track was started from, using
@@ -51,6 +54,23 @@ var ALBUMS = [
     { title: "World Fragments II", platform: 'soundcloud', url: 'https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A688143796' },
     { title: "World Fragments III", platform: 'soundcloud', url: 'https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A688143793' },
     { title: "Another Halcyon", platform: 'soundcloud', url: 'https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A688143781' },
+    ]
+  },
+  {
+    artist: 't+pazolite', title: "KAKATTEKOYEAH!!!!", year: 2014,
+    tracks: [
+    { title: "OPENING", by: "t+pazolite feat. \u304b\u307c\u3061\u3083", platform: 'bandcamp', album: '2474607785', track: '2991059830' },
+    { title: "sideflip", by: "C-Show", platform: 'bandcamp', album: '2474607785', track: '823823965' },
+    { title: "NAughty ADventure", by: "t+pazolite", platform: 'bandcamp', album: '2474607785', track: '1738769195' },
+    { title: "All I Need", by: "aran", platform: 'bandcamp', album: '2474607785', track: '2919539783' },
+    { title: "Luv Again", by: "t+pazolite", platform: 'bandcamp', album: '2474607785', track: '3575195568' },
+    { title: "Akihabara Warriors", by: "RoughSketch & uno with \u3061\u3088\u3053", platform: 'bandcamp', album: '2474607785', track: '1760844086' },
+    { title: "Otsukimi PARTY HARD", by: "t+pazolite feat. \u306a\u306a\u3072\u3089", platform: 'bandcamp', album: '2474607785', track: '1161632360' },
+    { title: "MariannE", by: "Yooh", platform: 'bandcamp', album: '2474607785', track: '2166995271' },
+    { title: "Bad Boy\u2019s missa", by: "t+pazolite", platform: 'bandcamp', album: '2474607785', track: '601307085' },
+    { title: "\u307b\u3057\u306e\u3082\u308a\u3073\u3068", by: "cosMo@\u66b4\u8d70P", platform: 'bandcamp', album: '2474607785', track: '33130859' },
+    { title: "Count down 321", by: "t+pazolite", platform: 'bandcamp', album: '2474607785', track: '1864888484' },
+    { title: "ENDING", by: "t+pazolite feat. \u304b\u307c\u3061\u3083", platform: 'bandcamp', album: '2474607785', track: '3368515601' },
     ]
   },
 ];
@@ -120,9 +140,12 @@ var TRACKS = [
                   '&color=%23ffffff&auto_play=true&visual=false&hide_related=true' +
                   '&show_comments=false&show_user=false&show_reposts=false&show_teaser=false';
     } else if (track.platform === 'bandcamp') {
+      // size=large + artwork=small is the 120px bar with cover art on the left,
+      // which matches the soundcloud widget's height
       frame.src = 'https://bandcamp.com/EmbeddedPlayer/album=' + track.album + '/' +
                   (track.track ? 'track=' + track.track + '/' : '') +
-                  'size=small/bgcol=000000/linkcol=ffffff/transparent=true/';
+                  'size=large/artwork=small/tracklist=false' +
+                  '/bgcol=000000/linkcol=ffffff/transparent=true/';
     } else {
       return null;
     }
@@ -202,10 +225,13 @@ var TRACKS = [
 
     var name = document.createElement('span');
     name.className = 'player-name';
-    if (ctx.showArtist && track.artist) {
+    // `by` credits an individual track (a guest or a various-artists release) and
+    // always shows; the routing artist only shows in the unfiltered music/ listing
+    var credit = track.by || (ctx.showArtist ? track.artist : '');
+    if (credit) {
       var by = document.createElement('span');
       by.className = 'player-by';
-      by.textContent = track.artist + ' \u2014 ';
+      by.textContent = credit + ' \u2014 ';
       name.appendChild(by);
     }
     name.appendChild(document.createTextNode(track.title));
