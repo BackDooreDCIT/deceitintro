@@ -16,6 +16,7 @@
 <script src="js/boot-gate.js"></script>
 <script src="js/explorer.js" defer></script>
 <script src="js/boot.js" defer></script>
+<script src="js/player.js" defer></script>
 </head>
 <body>
 
@@ -42,11 +43,10 @@
         <img src="deceit.png" alt="deceit" width="1634" height="588" draggable="false">
       </h1>
 
-      <ul class="links reveal">
-        <li><a href="#about">about</a></li>
-        <li><a href="#hobbies">hobbies</a></li>
-        <li><a href="#social">social</a></li>
-      </ul>
+      <p class="scroll-hint reveal">
+        scroll down to continue
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </p>
 
       <span class="nav-sentinel" id="nav-sentinel" aria-hidden="true"></span>
     </section>
@@ -95,6 +95,27 @@
         <button type="button" class="tree-item" role="tab" data-key="coding" data-parent="hobbies"
                 id="tab-coding" aria-controls="coding" aria-selected="false" tabindex="-1">
           <span class="glyph" aria-hidden="true">│&nbsp;&nbsp; ├── </span><span class="marker" aria-hidden="true"></span><span class="name">coding</span>
+        </button>
+
+        <button type="button" class="tree-item" role="tab" data-key="music" data-parent="hobbies"
+                data-folder id="tab-music" aria-controls="music" aria-selected="false"
+                aria-expanded="false" tabindex="-1">
+          <span class="glyph" aria-hidden="true">│&nbsp;&nbsp; ├── </span><span class="marker" aria-hidden="true"></span><span class="name">music/</span>
+        </button>
+
+        <button type="button" class="tree-item" role="tab" data-key="xi" data-parent="music"
+                id="tab-xi" aria-controls="xi" aria-selected="false" tabindex="-1">
+          <span class="glyph" aria-hidden="true">│&nbsp;&nbsp; │&nbsp;&nbsp; ├── </span><span class="marker" aria-hidden="true"></span><span class="name">xi</span>
+        </button>
+
+        <button type="button" class="tree-item" role="tab" data-key="mrs-green-apple" data-parent="music"
+                id="tab-mrs-green-apple" aria-controls="mrs-green-apple" aria-selected="false" tabindex="-1">
+          <span class="glyph" aria-hidden="true">│&nbsp;&nbsp; │&nbsp;&nbsp; ├── </span><span class="marker" aria-hidden="true"></span><span class="name">Mrs. GREEN APPLE</span>
+        </button>
+
+        <button type="button" class="tree-item" role="tab" data-key="t-pazolite" data-parent="music"
+                id="tab-t-pazolite" aria-controls="t-pazolite" aria-selected="false" tabindex="-1">
+          <span class="glyph" aria-hidden="true">│&nbsp;&nbsp; │&nbsp;&nbsp; └── </span><span class="marker" aria-hidden="true"></span><span class="name">t+pazolite</span>
         </button>
 
         <button type="button" class="tree-item" role="tab" data-key="others" data-parent="hobbies"
@@ -183,6 +204,27 @@
             <li><a href="https://github.com/BackDooreDCIT/deceithome" target="_blank" rel="noopener noreferrer">deceithome</a></li>
             <li><a href="https://github.com/BackDooreDCIT/deceitintro" target="_blank" rel="noopener noreferrer">deceitintro</a> (the site you're viewing)</li>
           </ul>
+        </article>
+
+        <article class="pane-doc" id="music" role="tabpanel" aria-labelledby="tab-music" tabindex="0">
+          <h2>music/</h2>
+          <p>everything i have on repeat, in one place.</p>
+          <div class="player" data-player></div>
+        </article>
+
+        <article class="pane-doc" id="xi" role="tabpanel" aria-labelledby="tab-xi" tabindex="0">
+          <h2>xi</h2>
+          <div class="player" data-player data-artist="xi"></div>
+        </article>
+
+        <article class="pane-doc" id="mrs-green-apple" role="tabpanel" aria-labelledby="tab-mrs-green-apple" tabindex="0">
+          <h2>Mrs. GREEN APPLE</h2>
+          <div class="player" data-player data-artist="Mrs. GREEN APPLE"></div>
+        </article>
+
+        <article class="pane-doc" id="t-pazolite" role="tabpanel" aria-labelledby="tab-t-pazolite" tabindex="0">
+          <h2>t+pazolite</h2>
+          <div class="player" data-player data-artist="t+pazolite"></div>
         </article>
 
         <article class="pane-doc" id="others" role="tabpanel" aria-labelledby="tab-others" tabindex="0">
